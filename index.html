@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boesch Bau AG | Qualität, die bleibt. Vertrauen, das baut.</title>
+    <meta name="description" content="Ihr Partner für Neubau, Umbau und Renovationen in der Region St. Gallen. Boesch Bau AG steht für Qualität, Zuverlässigkeit und präzise Handwerkskunst.">
+    <meta name="keywords" content="Baufirma Gossau, Baugeschäft St. Gallen, Neubau, Umbau, Sanierung, Kundenmaurer, Betonarbeiten, Fassaden, Boesch Bau AG">
+
+    <!-- Favicon (using an emoji as a placeholder) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏗️</text></svg>">
+
+    <!-- Google Fonts: Poppins (Headings) & Lato (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* --- CSS RESET & ROOT VARIABLES --- */
+        :root {
+            --brand-blue: #005A9C;
+            --brand-blue-glow: rgba(0, 90, 156, 0.75);
+            --bg-dark: #0D1117;
+            --bg-light-dark: #161B22;
+            --border-color: #30363d;
+            --text-primary: #E6EDF3;
+            --text-secondary: #8B949E;
+            --font-headings: 'Poppins', sans-serif;
+            --font-body: 'Lato', sans-serif;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* --- CURSOR TRAIL EFFECT --- */
+        .cursor-trail {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--brand-blue);
+            box-shadow: 0 0 15px var(--brand-blue-glow), 0 0 25px var(--brand-blue);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            transition: all 0.1s ease-out;
+            z-index: 9999;
+            filter: blur(2px);
+            opacity: 0;
+        }
+
+        body:hover .cursor-trail {
+            opacity: 1;
+        }
+
+        /* --- GLOBAL STYLES & UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-headings);
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.75rem; }
+        p { color: var(--text-secondary); margin-bottom: 1rem; }
+        a { color: var(--brand-blue); text-decoration: none; transition: color var(--transition-speed); }
+        a:hover { color: var(--text-primary); }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--brand-blue);
+            box-shadow: 0 0 8px var(--brand-blue-glow);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-family: var(--font-headings);
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .btn-primary {
+            background-color: var(--brand-blue);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--brand-blue);
+            color: var(--text-primary);
+            box-shadow: 0 0 15px var(--brand-blue-glow);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        .btn-secondary:hover {
+            border-color: var(--brand-blue);
+            background-color: var(--brand-blue);
+            box-shadow: 0 0 15px var(--brand-blue-glow);
+        }
+        
+        /* --- SCROLL REVEAL ANIMATION --- */
+        [data-aos] {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        [data-aos].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: background-color var(--transition-speed), padding var(--transition-speed);
+        }
+        .header.scrolled {
+            background-color: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .logo span {
+            color: var(--brand-blue);
+            display: inline-block;
+            background-color: var(--brand-blue);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-family: var(--font-headings);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--brand-blue);
+            bottom: -5px;
+            left: 0;
+            transition: width var(--transition-speed);
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-primary);
+        }
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-primary);
+            border-radius: 5px;
+            transition: all var(--transition-speed);
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-image: linear-gradient(rgba(13, 17, 23, 0.7), rgba(13, 17, 23, 1)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+        .hero-content h1 {
+            margin-bottom: 1rem;
+        }
+        .hero-content .slogan {
+            font-size: 1.5rem;
+            font-family: var(--font-headings);
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            display: inline-block;
+            border-left: 3px solid var(--brand-blue);
+            padding-left: 1rem;
+            position: relative;
+            font-weight: 600;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* --- LEISTUNGEN (SERVICES) SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--bg-light-dark);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 20px var(--brand-blue-glow);
+            border-color: var(--brand-blue);
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--brand-blue);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* --- WHY-US SECTION --- */
+        #why-us {
+            background-color: var(--bg-light-dark);
+        }
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .why-us-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .why-us-item i {
+            font-size: 2rem;
+            color: var(--brand-blue);
+            margin-top: 5px;
+        }
+        .why-us-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- PROJEKTE (PROJECTS) SECTION --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(13, 17, 23, 0.9), transparent);
+            padding: 40px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+        .project-overlay h4 {
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .project-overlay p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* --- ÜBER UNS (ABOUT US) SECTION --- */
+        #about {
+            background-color: var(--bg-light-dark);
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 25px rgba(0, 90, 156, 0.1);
+        }
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+        .about-text .philosophy {
+            font-size: 1.2rem;
+            font-family: var(--font-headings);
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            border-left: 3px solid var(--brand-blue);
+            padding-left: 1.5rem;
+        }
+
+        /* --- KONTAKT (CONTACT) SECTION --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            background-color: var(--bg-light-dark);
+            padding: 50px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        .contact-item i {
+            color: var(--brand-blue);
+            font-size: 1.5rem;
+        }
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            border-radius: 5px;
+            font-family: var(--font-body);
+            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 8px var(--brand-blue-glow);
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--bg-light-dark);
+            padding: 50px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: var(--font-headings);
+            margin-bottom: 1rem;
+        }
+        .footer-logo span {
+            display: inline-block;
+            background-color: var(--brand-blue);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+        .footer p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color var(--transition-speed), transform var(--transition-speed);
+        }
+        .social-links a:hover {
+            color: var(--brand-blue);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+        
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1024px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            .about-content { grid-template-columns: 1fr; }
+            .about-image { margin-bottom: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 0; }
+            h1 { font-size: 2.5rem; }
+            .hero-content { text-align: center; }
+            .hero-buttons { justify-content: center; }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--bg-light-dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: right 0.5s ease-in-out;
+                border-left: 1px solid var(--border-color);
+            }
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container { width: 95%; }
+            h1 { font-size: 2.2rem; }
+            .hero-content .slogan { font-size: 1.2rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-trail"></div>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="#home" class="logo"><span>bōsch</span>bau</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Startseite</a></li>
+                    <li><a href="#services">Leistungen</a></li>
+                    <li><a href="#projects">Projekte</a></li>
+                    <li><a href="#about">Über Uns</a></li>
+                    <li><a href="#contact">Kontakt</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section id="home">
+            <div class="container">
+                <div class="hero-content" data-aos>
+                    <h1>Bauen mit Vertrauen.<br>Qualität aus Gossau.</h1>
+                    <span class="slogan">Qualität, die bleibt. Vertrauen, das baut.</span>
+                    <p>Ihr Partner für Neubau, Umbau und Renovationen in der Region St. Gallen. Wir realisieren Ihr Bauvorhaben mit höchster Präzision und Zuverlässigkeit.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">Unsere Projekte</a>
+                        <a href="#contact" class="btn btn-secondary">Kontakt aufnehmen</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEISTUNGEN (SERVICES) SECTION -->
+        <section id="services">
+            <div class="container">
+                <div class="section-title" data-aos>
+                    <h2>Kompetenz in jeder Dimension</h2>
+                    <p>Wir bieten ein umfassendes Leistungsspektrum für private und gewerbliche Bauherren.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card" data-aos>
+                        <i class="bi bi-building-add"></i>
+                        <h3>Neubau</h3>
+                        <p>Von der Planung bis zur Schlüsselübergabe – wir errichten Ihr Traumhaus nach höchsten Standards.</p>
+                    </div>
+                    <div class="service-card" data-aos data-aos-delay="100">
+                        <i class="bi bi-house-gear"></i>
+                        <h3>Umbau & Sanierungen</h3>
+                        <p>Wir modernisieren und erweitern bestehende Bausubstanz mit Weitblick und Fachkompetenz.</p>
+                    </div>
+                    <div class="service-card" data-aos data-aos-delay="200">
+                        <i class="bi bi-trowel"></i>
+                        <h3>Kundenmaurer</h3>
+                        <p>Für kleinere Reparaturen, Anpassungen und spezialisierte Maurerarbeiten sind wir Ihr flexibler Partner.</p>
+                    </div>
+                    <div class="service-card" data-aos data-aos-delay="300">
+                        <i class="bi bi-bricks"></i>
+                        <h3>Betonarbeiten & Fassaden</h3>
+                        <p>Fundamente, Stützmauern und ästhetische Fassadengestaltungen für Langlebigkeit und Wert.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- WHY-US SECTION -->
+        <section id="why-us">
+            <div class="container">
+                <div class="section-title" data-aos>
+                    <h2>Ihr Projekt in den besten Händen</h2>
+                </div>
+                <div class="why-us-grid">
+                    <div class="why-us-item" data-aos>
+                        <i class="bi bi-gem"></i>
+                        <div>
+                            <h4>Qualität</h4>
+                            <p>Präzise Handwerkskunst bis ins Detail. Wir verwenden nur hochwertige Materialien für ein Ergebnis, das Generationen überdauert.</p>
+                        </div>
+                    </div>
+                    <div class="why-us-item" data-aos data-aos-delay="100">
+                        <i class="bi bi-clock-history"></i>
+                        <div>
+                            <h4>Zuverlässigkeit</h4>
+                            <p>Termintreu und transparent von A bis Z. Wir halten, was wir versprechen, und kommunizieren offen während des gesamten Projekts.</p>
+                        </div>
+                    </div>
+                    <div class="why-us-item" data-aos data-aos-delay="200">
+                        <i class="bi bi-people-fill"></i>
+                        <div>
+                            <h4>Erfahrung</h4>
+                            <p>Jahrzehntelanges Know-how für Ihr Bauvorhaben. Unser erfahrenes Team meistert auch komplexe Herausforderungen souverän.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PROJEKTE (PROJECTS) SECTION -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-title" data-aos>
+                    <h2>Unsere Referenzen</h2>
+                    <p>Ein Einblick in unsere Arbeit. Jedes Projekt ein Beweis für Qualität und Kundenzufriedenheit.</p>
+                </div>
+                <div class="projects-grid">
+                    <a href="#" class="project-card" data-aos>
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" alt="Modernes Einfamilienhaus">
+                        <div class="project-overlay">
+                            <h4>Neubau Villa</h4>
+                            <p>St. Gallen</p>
+                        </div>
+                    </a>
+                    <a href="#" class="project-card" data-aos data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2070&auto=format&fit=crop" alt="Sanierter Altbau">
+                        <div class="project-overlay">
+                            <h4>Altbausanierung</h4>
+                            <p>Gossau SG</p>
+                        </div>
+                    </a>
+                    <a href="#" class="project-card" data-aos data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2e0?q=80&w=2070&auto=format&fit=crop" alt="Mehrfamilienhaus Fassade">
+                        <div class="project-overlay">
+                            <h4>Fassadenerneuerung</h4>
+                            <p>Herisau</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÜBER UNS (ABOUT) SECTION -->
+        <section id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text" data-aos>
+                        <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                             <h2 style="margin-bottom:0;">Über Boesch Bau AG</h2>
+                        </div>
+                        <p class="philosophy">Unsere Werte: Präzision, Leidenschaft und ein Handschlag, der zählt.</p>
+                        <p>Seit unserer Gründung haben wir uns der Baukunst in der Ostschweiz verschrieben. Mit Sitz in Gossau sind wir tief in der Region verwurzelt und stolz darauf, die Visionen unserer Kunden in gebaute Realität umzusetzen. Unser Team aus qualifizierten Fachkräften und engagierten Lehrlingen ist das Herzstück unseres Erfolgs.</p>
+                        <p>Wir glauben, dass Vertrauen die Grundlage jedes erfolgreichen Bauprojekts ist. Deshalb setzen wir auf transparente Kommunikation, faire Partnerschaften und eine Bauqualität, die für sich spricht.</p>
+                    </div>
+                    <div class="about-image" data-aos data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1556912173-35f35c75b5e4?q=80&w=1974&auto=format&fit=crop" alt="Team bei der Bauplanung">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title" data-aos>
+                    <h2>Lassen Sie uns Ihr Bauvorhaben besprechen</h2>
+                    <p>Wir freuen uns auf Ihre Anfrage. Kontaktieren Sie uns für eine unverbindliche Erstberatung.</p>
+                </div>
+                <div class="contact-wrapper" data-aos>
+                    <div class="contact-info">
+                        <h3>Kontaktinformation</h3>
+                        <p>Zögern Sie nicht, uns anzurufen oder eine E-Mail zu schreiben. Wir sind für Sie da.</p>
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>Musterstrasse 123, 9200 Gossau SG</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-telephone-fill"></i>
+                            <a href="tel:+41711234567">+41 71 123 45 67</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-envelope-fill"></i>
+                            <a href="mailto:info@boesch-bau.ch">info@boesch-bau.ch</a>
+                        </div>
+                    </div>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Ihr Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Ihre E-Mail-Adresse" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Ihre Nachricht" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Nachricht senden</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo"><span>bōsch</span>bau</div>
+            <p>Qualität, die bleibt. Vertrauen, das baut.</p>
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> Boesch Bau AG. Alle Rechte vorbehalten. Design by a Creative AI.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        // --- CURSOR TRAIL EFFECT ---
+        const cursorTrail = document.querySelector('.cursor-trail');
+        document.addEventListener('mousemove', e => {
+            cursorTrail.style.left = e.clientX + 'px';
+            cursorTrail.style.top = e.clientY + 'px';
+        });
+
+        // --- STICKY HEADER ---
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- MOBILE NAVIGATION (HAMBURGER) ---
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinkItems = document.querySelectorAll('.nav-links li a');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+        
+        // Close menu when a link is clicked
+        navLinkItems.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            });
+        });
+
+        // --- ACTIVE NAV LINK ON SCROLL ---
+        const sections = document.querySelectorAll('section');
+        const navLi = document.querySelectorAll('.nav-links li a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLi.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+        
+        // --- SCROLL REVEAL ANIMATION (INTERSECTION OBSERVER) ---
+        const revealElements = document.querySelectorAll('[data-aos]');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Add delay if specified
+                    const delay = entry.target.getAttribute('data-aos-delay');
+                    if (delay) {
+                        setTimeout(() => {
+                            entry.target.classList.add('is-visible');
+                        }, parseInt(delay));
+                    } else {
+                        entry.target.classList.add('is-visible');
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- FOOTER YEAR ---
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // --- PREVENT FORM SUBMISSION ---
+        const contactForm = document.querySelector('.contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Vielen Dank für Ihre Nachricht! Wir werden uns in Kürze bei Ihnen melden.');
+            contactForm.reset();
+        });
+    });
+    </script>
+</body>
+</html>
